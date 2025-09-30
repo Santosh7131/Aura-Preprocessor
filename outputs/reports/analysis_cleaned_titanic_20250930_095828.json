@@ -1,0 +1,245 @@
+{
+  "dataset_overview": {
+    "title": "Titanic Dataset",
+    "n_rows": 891,
+    "n_cols": 12,
+    "missing_overall_pct": 0.0,
+    "target_candidates": [
+      "Survived"
+    ]
+  },
+  "column_reports": [
+    {
+      "name": "PassengerId",
+      "dtype_guess": "int64",
+      "role_guess": "id",
+      "missing_pct": 0.0,
+      "unique_count_est": 891,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "Survived",
+      "dtype_guess": "int64",
+      "role_guess": "target",
+      "missing_pct": 0.0,
+      "unique_count_est": 2,
+      "encoding_suggestion": "label",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "Pclass",
+      "dtype_guess": "int64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 3,
+      "encoding_suggestion": "one-hot",
+      "scaling_suggestion": "standard",
+      "warnings": []
+    },
+    {
+      "name": "Name",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 891,
+      "encoding_suggestion": "hashing",
+      "scaling_suggestion": "none",
+      "warnings": [
+        "high cardinality"
+      ]
+    },
+    {
+      "name": "Sex",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 2,
+      "encoding_suggestion": "label",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "Age",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 89,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standard",
+      "warnings": [
+        "skewed"
+      ]
+    },
+    {
+      "name": "SibSp",
+      "dtype_guess": "int64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 7,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standard",
+      "warnings": [
+        "skewed"
+      ]
+    },
+    {
+      "name": "Parch",
+      "dtype_guess": "int64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 7,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standard",
+      "warnings": [
+        "skewed"
+      ]
+    },
+    {
+      "name": "Ticket",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 681,
+      "encoding_suggestion": "hashing",
+      "scaling_suggestion": "none",
+      "warnings": [
+        "high cardinality"
+      ]
+    },
+    {
+      "name": "Fare",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 248,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standard",
+      "warnings": [
+        "skewed"
+      ]
+    },
+    {
+      "name": "Cabin",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 147,
+      "encoding_suggestion": "hashing",
+      "scaling_suggestion": "none",
+      "warnings": [
+        "high cardinality"
+      ]
+    },
+    {
+      "name": "Embarked",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 3,
+      "encoding_suggestion": "label",
+      "scaling_suggestion": "none",
+      "warnings": []
+    }
+  ],
+  "quality_issues": [
+    {
+      "type": "outliers",
+      "severity": "high",
+      "evidence": "Age and Fare columns have a high number of potential outliers.",
+      "suggested_fix": "Apply winsorization or clipping to these columns.",
+      "columns_involved": [
+        "Age",
+        "Fare"
+      ]
+    },
+    {
+      "type": "skewness",
+      "severity": "medium",
+      "evidence": "Age and Fare columns are highly skewed.",
+      "suggested_fix": "Apply logarithmic transformation to these columns.",
+      "columns_involved": [
+        "Age",
+        "Fare"
+      ]
+    },
+    {
+      "type": "high cardinality",
+      "severity": "high",
+      "evidence": "Name, Ticket, and Cabin columns have high cardinality.",
+      "suggested_fix": "Apply hashing or label encoding to these columns.",
+      "columns_involved": [
+        "Name",
+        "Ticket",
+        "Cabin"
+      ]
+    }
+  ],
+  "actions_plan": [
+    {
+      "action": "encode",
+      "columns": [
+        "Pclass",
+        "Sex",
+        "Embarked"
+      ],
+      "params": {
+        "Pclass": {
+          "encoding": "one-hot"
+        },
+        "Sex": {
+          "encoding": "label"
+        },
+        "Embarked": {
+          "encoding": "label"
+        }
+      },
+      "rationale": "Encode categorical columns using one-hot or label encoding.",
+      "expected_effect": "Improved model performance"
+    },
+    {
+      "action": "scale",
+      "columns": [
+        "Age",
+        "SibSp",
+        "Parch",
+        "Fare"
+      ],
+      "params": {
+        "Age": {
+          "scaling": "standard"
+        },
+        "SibSp": {
+          "scaling": "standard"
+        },
+        "Parch": {
+          "scaling": "standard"
+        },
+        "Fare": {
+          "scaling": "standard"
+        }
+      },
+      "rationale": "Scale numerical columns using standardization.",
+      "expected_effect": "Improved model performance"
+    },
+    {
+      "action": "transform",
+      "columns": [
+        "Age",
+        "Fare"
+      ],
+      "params": {
+        "Age": {
+          "transformation": "log"
+        },
+        "Fare": {
+          "transformation": "log"
+        }
+      },
+      "rationale": "Apply logarithmic transformation to highly skewed columns.",
+      "expected_effect": "Improved model performance"
+    }
+  ]
+}

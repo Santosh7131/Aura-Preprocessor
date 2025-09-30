@@ -1,0 +1,66 @@
+2025-09-30 22:42:05,630 - werkzeug - WARNING -  * Debugger is active!
+2025-09-30 22:42:05,631 - werkzeug - INFO -  * Debugger PIN: 960-154-933
+2025-09-30 22:42:28,323 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:28] "[32mGET /analyze HTTP/1.1[0m" 302 -
+2025-09-30 22:42:28,359 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:28] "GET / HTTP/1.1" 200 -
+2025-09-30 22:42:29,218 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:29] "GET / HTTP/1.1" 200 -
+2025-09-30 22:42:36,956 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:36] "[32mPOST /upload HTTP/1.1[0m" 302 -
+2025-09-30 22:42:36,968 - auto_preprocessor.data_analyzer - INFO - Loading dataset from /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/raw/cleaned_titanic.csv
+2025-09-30 22:42:36,980 - auto_preprocessor.data_analyzer - INFO - Dataset loaded successfully: 891 rows, 12 columns
+2025-09-30 22:42:36,981 - auto_preprocessor.data_analyzer - INFO - Using random sampling
+2025-09-30 22:42:36,987 - auto_preprocessor.data_analyzer - INFO - Saved dataset sample to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/samples/sample_cleaned_titanic.csv
+2025-09-30 22:42:36,987 - auto_preprocessor.data_analyzer - INFO - Computing dataset statistics
+2025-09-30 22:42:37,020 - auto_preprocessor.data_analyzer - INFO - Saved statistics to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/processed/stats_cleaned_titanic.json
+2025-09-30 22:42:37,026 - auto_preprocessor.data_analyzer - INFO - Requesting LLM analysis of dataset
+2025-09-30 22:42:37,027 - auto_preprocessor.llm_client - INFO - Using cached LLM response
+2025-09-30 22:42:37,027 - auto_preprocessor.data_analyzer - INFO - Saved LLM analysis report to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/outputs/reports/analysis_cleaned_titanic_20250930_224237.json
+2025-09-30 22:42:37,027 - auto_preprocessor.data_analyzer - INFO - Loading dataset from /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/raw/cleaned_titanic.csv
+2025-09-30 22:42:37,030 - auto_preprocessor.data_analyzer - INFO - Dataset loaded successfully: 891 rows, 12 columns
+2025-09-30 22:42:37,060 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:37] "GET /analyze HTTP/1.1" 200 -
+2025-09-30 22:42:42,602 - auto_preprocessor.data_analyzer - INFO - Loading dataset from /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/raw/cleaned_titanic.csv
+2025-09-30 22:42:42,610 - auto_preprocessor.data_analyzer - INFO - Dataset loaded successfully: 891 rows, 12 columns
+2025-09-30 22:42:42,611 - auto_preprocessor.data_cleaner - INFO - Starting dataset processing
+2025-09-30 22:42:42,611 - auto_preprocessor.data_cleaner - INFO - Using custom user-specified actions
+2025-09-30 22:42:42,611 - auto_preprocessor.data_cleaner - INFO - Processing column: Age with custom actions
+2025-09-30 22:42:42,611 - auto_preprocessor.data_cleaner - INFO - Applying impute_median to Age
+2025-09-30 22:42:42,612 - auto_preprocessor.data_cleaner - INFO - Imputing numeric columns ['Age'] using median
+2025-09-30 22:42:42,654 - auto_preprocessor - ERROR - Error during custom cleaning: 'cleaning_summary' is undefined
+Traceback (most recent call last):
+  File "/home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/app.py", line 309, in custom_clean_dataset
+    return render_template('results.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/santosh/Desktop/Github Pull/.venv/lib/python3.12/site-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/santosh/Desktop/Github Pull/.venv/lib/python3.12/site-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/santosh/Desktop/Github Pull/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/santosh/Desktop/Github Pull/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/templates/results.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/templates/base.html", line 80, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/templates/results.html", line 178, in block 'content'
+    <a href="{{ url_for('download_file', filename=cleaning_summary.filename) }}"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/santosh/Desktop/Github Pull/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'cleaning_summary' is undefined
+2025-09-30 22:42:42,656 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:42] "[32mPOST /custom-clean HTTP/1.1[0m" 302 -
+2025-09-30 22:42:42,665 - auto_preprocessor.data_analyzer - INFO - Loading dataset from /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/raw/cleaned_titanic.csv
+2025-09-30 22:42:42,669 - auto_preprocessor.data_analyzer - INFO - Dataset loaded successfully: 891 rows, 12 columns
+2025-09-30 22:42:42,669 - auto_preprocessor.data_analyzer - INFO - Using random sampling
+2025-09-30 22:42:42,673 - auto_preprocessor.data_analyzer - INFO - Saved dataset sample to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/samples/sample_cleaned_titanic.csv
+2025-09-30 22:42:42,673 - auto_preprocessor.data_analyzer - INFO - Computing dataset statistics
+2025-09-30 22:42:42,715 - auto_preprocessor.data_analyzer - INFO - Saved statistics to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/processed/stats_cleaned_titanic.json
+2025-09-30 22:42:42,719 - auto_preprocessor.data_analyzer - INFO - Requesting LLM analysis of dataset
+2025-09-30 22:42:42,720 - auto_preprocessor.llm_client - INFO - Using cached LLM response
+2025-09-30 22:42:42,720 - auto_preprocessor.data_analyzer - INFO - Saved LLM analysis report to /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/outputs/reports/analysis_cleaned_titanic_20250930_224242.json
+2025-09-30 22:42:42,720 - auto_preprocessor.data_analyzer - INFO - Loading dataset from /home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/data/raw/cleaned_titanic.csv
+2025-09-30 22:42:42,723 - auto_preprocessor.data_analyzer - INFO - Dataset loaded successfully: 891 rows, 12 columns
+2025-09-30 22:42:42,739 - werkzeug - INFO - 127.0.0.1 - - [30/Sep/2025 22:42:42] "GET /analyze HTTP/1.1" 200 -
+2025-09-30 22:43:53,448 - werkzeug - INFO -  * Detected change in '/home/santosh/Desktop/Github Pull/AURA-ML-Sandy-/AutoDataPreprocessor/app.py', reloading

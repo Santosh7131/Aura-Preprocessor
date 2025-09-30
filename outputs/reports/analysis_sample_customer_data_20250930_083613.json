@@ -1,0 +1,188 @@
+{
+  "dataset_overview": {
+    "title": "Customer Data",
+    "n_rows": 30,
+    "n_cols": 9,
+    "missing_overall_pct": 0.03333333333333333,
+    "target_candidates": [
+      "income",
+      "purchase_amount"
+    ]
+  },
+  "column_reports": [
+    {
+      "name": "id",
+      "dtype_guess": "int64",
+      "role_guess": "id",
+      "missing_pct": 0.0,
+      "unique_count_est": 30,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "name",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 30,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "age",
+      "dtype_guess": "int64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 24,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standardization",
+      "warnings": []
+    },
+    {
+      "name": "gender",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 2,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "income",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.06666666666666667,
+      "unique_count_est": 28,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standardization",
+      "warnings": []
+    },
+    {
+      "name": "education",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.03333333333333333,
+      "unique_count_est": 3,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "city",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 30,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "signup_date",
+      "dtype_guess": "object",
+      "role_guess": "datetime",
+      "missing_pct": 0.0,
+      "unique_count_est": 30,
+      "encoding_suggestion": "date_encoding",
+      "scaling_suggestion": "none",
+      "warnings": []
+    },
+    {
+      "name": "purchase_amount",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 30,
+      "encoding_suggestion": "none",
+      "scaling_suggestion": "standardization",
+      "warnings": []
+    }
+  ],
+  "quality_issues": [
+    {
+      "type": "missing_values",
+      "severity": "low",
+      "evidence": "2 columns have missing values (income, education)",
+      "suggested_fix": "impute missing values with mean or median",
+      "columns_involved": [
+        "income",
+        "education"
+      ]
+    },
+    {
+      "type": "outliers",
+      "severity": "high",
+      "evidence": "income has outliers (high skewness and kurtosis)",
+      "suggested_fix": "transform outliers using winsorization or clipping",
+      "columns_involved": [
+        "income"
+      ]
+    },
+    {
+      "type": "multicollinearity",
+      "severity": "medium",
+      "evidence": "age and income are highly correlated (0.84)",
+      "suggested_fix": "select one of the variables or use dimensionality reduction",
+      "columns_involved": [
+        "age",
+        "income"
+      ]
+    }
+  ],
+  "actions_plan": [
+    {
+      "action": "impute",
+      "columns": [
+        "income",
+        "education"
+      ],
+      "params": {
+        "method": "mean"
+      },
+      "rationale": "impute missing values with mean to avoid information loss",
+      "expected_effect": "imputed values will be close to the mean of the respective columns"
+    },
+    {
+      "action": "standardize",
+      "columns": [
+        "age",
+        "income",
+        "purchase_amount"
+      ],
+      "params": {
+        "with_mean": true,
+        "with_std": true
+      },
+      "rationale": "standardize numerical variables to have zero mean and unit variance",
+      "expected_effect": "improved model performance and interpretability"
+    },
+    {
+      "action": "encode",
+      "columns": [
+        "name",
+        "gender",
+        "city",
+        "education"
+      ],
+      "params": {
+        "method": "label_encoding"
+      },
+      "rationale": "encode categorical variables using label encoding",
+      "expected_effect": "transform categorical variables into numerical variables"
+    },
+    {
+      "action": "date_encode",
+      "columns": [
+        "signup_date"
+      ],
+      "params": {
+        "method": "day_of_week"
+      },
+      "rationale": "encode datetime variable into categorical variable",
+      "expected_effect": "transform datetime variable into categorical variable"
+    }
+  ]
+}

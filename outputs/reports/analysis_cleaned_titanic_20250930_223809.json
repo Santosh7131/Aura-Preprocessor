@@ -1,0 +1,210 @@
+{
+  "dataset_overview": {
+    "title": "Titanic Dataset",
+    "n_rows": 891,
+    "n_cols": 12,
+    "missing_overall_pct": 0.12158623269734382,
+    "target_candidates": [
+      "Survived"
+    ]
+  },
+  "column_reports": [
+    {
+      "name": "PassengerId",
+      "dtype_guess": "int64",
+      "role_guess": "id",
+      "missing_pct": 0.0,
+      "unique_count_est": 891,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": []
+    },
+    {
+      "name": "Survived",
+      "dtype_guess": "int64",
+      "role_guess": "target",
+      "missing_pct": 0.0,
+      "unique_count_est": 2,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": []
+    },
+    {
+      "name": "Pclass",
+      "dtype_guess": "int64",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 3,
+      "encoding_suggestion": "one_hot_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": []
+    },
+    {
+      "name": "Name",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 891,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": [
+        "high_cardinality"
+      ]
+    },
+    {
+      "name": "Sex",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 2,
+      "encoding_suggestion": "one_hot_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": []
+    },
+    {
+      "name": "Age",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.44893378226711567,
+      "unique_count_est": 89,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "standard_scaling",
+      "warnings": [
+        "missing_values",
+        "potential_outliers"
+      ]
+    },
+    {
+      "name": "SibSp",
+      "dtype_guess": "int64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 7,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "standard_scaling",
+      "warnings": [
+        "potential_outliers"
+      ]
+    },
+    {
+      "name": "Parch",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.5611672278338945,
+      "unique_count_est": 7,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "standard_scaling",
+      "warnings": [
+        "missing_values",
+        "potential_outliers"
+      ]
+    },
+    {
+      "name": "Ticket",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.44893378226711567,
+      "unique_count_est": 679,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": [
+        "high_cardinality"
+      ]
+    },
+    {
+      "name": "Fare",
+      "dtype_guess": "float64",
+      "role_guess": "numerical",
+      "missing_pct": 0.0,
+      "unique_count_est": 248,
+      "encoding_suggestion": "no_encoding_needed",
+      "scaling_suggestion": "standard_scaling",
+      "warnings": [
+        "potential_outliers"
+      ]
+    },
+    {
+      "name": "Cabin",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 147,
+      "encoding_suggestion": "label_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": [
+        "high_cardinality"
+      ]
+    },
+    {
+      "name": "Embarked",
+      "dtype_guess": "object",
+      "role_guess": "categorical",
+      "missing_pct": 0.0,
+      "unique_count_est": 3,
+      "encoding_suggestion": "one_hot_encoding",
+      "scaling_suggestion": "no_scaling_needed",
+      "warnings": []
+    }
+  ],
+  "quality_issues": [
+    {
+      "type": "missing_values",
+      "severity": "medium",
+      "evidence": "Age and Parch columns have missing values",
+      "suggested_fix": "impute missing values using mean or median",
+      "columns_involved": [
+        "Age",
+        "Parch"
+      ]
+    },
+    {
+      "type": "potential_outliers",
+      "severity": "high",
+      "evidence": "Age and Fare columns have potential outliers",
+      "suggested_fix": "transform outliers using winsorization or clipping",
+      "columns_involved": [
+        "Age",
+        "Fare"
+      ]
+    }
+  ],
+  "actions_plan": [
+    {
+      "action": "impute",
+      "columns": [
+        "Age",
+        "Parch"
+      ],
+      "params": {
+        "strategy": "mean"
+      },
+      "rationale": "impute missing values using mean",
+      "expected_effect": "reduce missing values"
+    },
+    {
+      "action": "scale",
+      "columns": [
+        "Age",
+        "Fare"
+      ],
+      "params": {
+        "scaler": "StandardScaler"
+      },
+      "rationale": "scale numerical columns using StandardScaler",
+      "expected_effect": "reduce feature dimensionality"
+    },
+    {
+      "action": "encode",
+      "columns": [
+        "Name",
+        "Ticket",
+        "Cabin"
+      ],
+      "params": {
+        "encoding": "label_encoding"
+      },
+      "rationale": "encode categorical columns using label encoding",
+      "expected_effect": "transform categorical columns into numerical columns"
+    }
+  ]
+}
